@@ -22,9 +22,9 @@ pytest
 
 ## Bound disclosure
 
-Every exported CSV/JSON records or implies `max_iter=500` unless overridden by CLI flags. Publications must state:
+The preprint snapshot in `results/*.csv` uses `max_iter=500`. Extended runs use the same protocol at \(B=1000\) and \(B=1500\) and are stored in `results/b1000/` and `results/b1500/` (`python scripts/run_extended_bounds.py`). Each summary records its own `max_iter`. Publications must state the bound they quote:
 
-> Enumeration bound \(B=500\), protocol `test_after_first_step=True`.
+> Enumeration bound \(B=\ldots\), protocol `test_after_first_step=True`.
 
 ## What is and is not reproducible as a theorem
 

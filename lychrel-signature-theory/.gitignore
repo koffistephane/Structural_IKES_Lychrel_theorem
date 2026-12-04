@@ -5,6 +5,7 @@ __pycache__/
 dist/
 build/
 .pytest_cache/
+docs/doxygen/generated/
 .mypy_cache/
 .ruff_cache/
 .venv/

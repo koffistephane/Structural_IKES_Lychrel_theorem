@@ -1,0 +1,30 @@
+{
+  "all_pure": true,
+  "candidate_count": 236,
+  "family_candidate_counts": {
+    "196": 102,
+    "1997": 30,
+    "7059": 33,
+    "879": 70,
+    "9999": 1
+  },
+  "max_iter": 1500,
+  "signature_count": 12,
+  "signatures": {
+    "13 16": 18,
+    "13 7": 48,
+    "16 14": 15,
+    "16 5": 18,
+    "17 16": 6,
+    "17 17": 4,
+    "17 7": 16,
+    "17 8": 18,
+    "18 18": 1,
+    "6 13": 36,
+    "8 13": 48,
+    "8 18": 8
+  },
+  "test_after_first_step": true,
+  "unclassified_signatures": [],
+  "width": 4
+}

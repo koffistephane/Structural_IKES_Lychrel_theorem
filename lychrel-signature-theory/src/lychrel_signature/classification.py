@@ -11,7 +11,7 @@ from typing import Any, Iterable
 
 from .canonical_nodes import canonical_node_from_number
 from .carries import carry_profile_string
-from .reverse_add import is_experimental_candidate
+from .reverse_add import first_palindrome_time, is_experimental_candidate
 from .signatures import symmetric_signature
 
 
@@ -149,6 +149,37 @@ def export_signature_table(
                 out["candidates"] = " ".join(map(str, row["candidates"]))
             writer.writerow(out)
     return path
+
+
+def refine_candidates_to_bound(
+    candidates: list[int],
+    max_iter: int,
+    progress_every: int = 0,
+) -> tuple[list[int], list[dict[str, int]]]:
+    """Keep seeds that remain experimental candidates at a higher bound.
+
+    Every integer that fails the protocol at some ``B0 <= max_iter`` also fails
+    at ``max_iter``. Passing the complete candidate list at such a ``B0``
+    (the preprint uses ``B0=500``) is therefore equivalent to enumerating the
+    whole range again at ``max_iter``.
+
+    Returns ``(kept, dropped)``. Each dropped record is
+    ``{"n": n, "palindrome_step": k}`` with ``1 <= k <= max_iter``.
+    """
+    if max_iter < 1:
+        raise ValueError("max_iter must be >= 1")
+    kept: list[int] = []
+    dropped: list[dict[str, int]] = []
+    total = len(candidates)
+    for i, n in enumerate(candidates, start=1):
+        step = first_palindrome_time(n, max_iter)
+        if step is None:
+            kept.append(n)
+        else:
+            dropped.append({"n": n, "palindrome_step": step})
+        if progress_every and (i % progress_every == 0 or i == total):
+            print(f"  refined {i}/{total} seeds at B={max_iter} (kept {len(kept)})", flush=True)
+    return kept, dropped
 
 
 def export_candidate_list(numbers: Iterable[int], path: str | Path) -> Path:

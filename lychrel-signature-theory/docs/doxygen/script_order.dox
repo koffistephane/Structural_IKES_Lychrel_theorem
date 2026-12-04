@@ -1,0 +1,86 @@
+/*!
+\page script_order Chronological order of the scripts
+
+\brief The order in which the programs are invoked for the manuscript run.
+
+There is no \c main.py. The main run is the sequence below. Each program
+is started by hand, in this order. Only \c export_tables.py starts another
+script, and it starts only the first two.
+
+\section so_main The main run
+
+| Step | Command | What it writes | Depends on |
+| --- | --- | --- | --- |
+| 1 | \c python \c scripts/run_3digits.py | \c results/candidates_3d.csv, \c signatures_3d.csv, \c summary_3d.json | nothing |
+| 2 | \c python \c scripts/run_4digits.py | \c results/candidates_4d.csv, \c signatures_4d.csv, \c summary_4d.json | nothing |
+| 3 | \c python \c scripts/run_5digits.py | \c results/candidates_5d.csv, \c signatures_5d.csv, \c summary_5d.json | nothing |
+| 4 | \c python \c scripts/generate_summary.py | nothing; it prints the JSON summaries | steps 1–3 |
+| 5 | \c python \c scripts/run_extended_bounds.py | \c results/b1000/, \c results/b1500/, \c results/bound_extension.json | step 3, because it reads \c candidates_5d.csv |
+
+The bound of steps 1–3 is \c B = 500. Step 5 repeats the protocol at
+\c B = 1000 and \c B = 1500 and does not replace the files of steps 1–3.
+
+\c pytest is not part of this sequence. It checks the same claims.
+
+\section so_chain Call chain inside each step
+
+Every digit script reaches the same core, in this order:
+
+-# \c enumerate_candidates, which calls \c is_experimental_candidate.
+-# \c is_experimental_candidate calls \c reverse_add, then \c is_palindrome. The seed itself is not tested.
+-# \c signature_statistics groups the survivors with \c symmetric_signature.
+-# For each signature it calls \c canonical_node_from_number once, on the smallest integer of the group.
+-# \c canonical_node_from_number calls the closed form \c canonical_node_3d, \c canonical_node_4d, or \c canonical_node_5d.
+-# \c carry_profile_string is called on that same integer. The carry string is not computed from the signature alone.
+
+\subsection so_3 Step 1 — run_3digits.py
+
+\c main parses \c --max-iter (default 500), then:
+
+-# \c enumerate_candidates on the integers from 100 to 999.
+-# \c signature_statistics for width 3. This enumerates the same range again.
+-# \c export_candidate_list, \c export_signature_table, and \c write_json.
+
+\subsection so_4 Step 2 — run_4digits.py
+
+\c main parses \c --max-iter (default 500), then:
+
+-# \c enumerate_candidates on the integers from 1000 to 9999.
+-# \c signature_statistics for width 4.
+-# For each signature, \c classify_signature_family.
+-# That function builds one representative, calls \c canonical_node_from_number, then \c classify_node_by_known_families against the seeds 196, 879, 1997, 7059, and 9999.
+-# \c export_candidate_list, \c export_signature_table, and \c write_json.
+
+\subsection so_5 Step 3 — run_5digits.py
+
+\c main parses \c --max-iter (default 500) and \c --component-follow (default 100), then:
+
+-# \c enumerate_candidates on the integers from 10000 to 99999.
+-# \c signature_statistics for width 5.
+-# Unless \c --skip-components was given, \c partition_nodes_into_components on the canonical nodes, with follow length \c --component-follow. This window is not the bound \c B.
+-# \c export_candidate_list, \c export_signature_table, and \c write_json.
+
+\subsection so_summary Step 4 — generate_summary.py
+
+\c main reads every \c results/summary_*.json and prints \c width, \c max_iter, \c candidate_count, and \c signature_count. It does not call the library.
+
+\subsection so_extend Step 5 — run_extended_bounds.py
+
+\c main does not call \c run_3digits.py, \c run_4digits.py, or \c run_5digits.py. It calls the library itself, in this order:
+
+-# For \c B = 1000, then again for \c B = 1500: \c signature_statistics on three-digit integers, then \c signature_statistics on four-digit integers, then \c classify_signature_family for each four-digit signature.
+-# Load \c results/candidates_5d.csv, the list written by step 3.
+-# \c refine_candidates_to_bound on that list, out to \c B = 1500. One orbit decides both bounds: a palindrome at step \c k drops the seed from every bound \c B >= k.
+-# Write \c dropped_5d.json under \c results/b1000 and \c results/b1500.
+-# Regroup the survivors by \c symmetric_signature and write the five-digit tables for each bound.
+-# \c write_json of \c results/bound_extension.json.
+
+\section so_export The only script that starts another script
+
+\c export_tables.py is optional. Its \c main starts other programs by \c subprocess, in this order:
+
+-# \c scripts/run_3digits.py
+-# \c scripts/run_4digits.py
+
+It then stops. Five-digit tables are not part of that call. They still require step 3 of the main run.
+*/

@@ -60,14 +60,17 @@ python -m pip install -r requirements.txt
 
 ## Reproduce results
 
-Default iteration bound: **500**.
+Default iteration bound: **500** (the preprint tables). The same protocol also runs at **1000** and **1500**; those files are written under `results/b1000/` and `results/b1500/` and do not replace the B=500 snapshot.
 
 ```bash
 python scripts/run_3digits.py
 python scripts/run_4digits.py
 python scripts/run_5digits.py
 pytest
+python scripts/run_extended_bounds.py
 ```
+
+`run_extended_bounds.py` re-enumerates every 3-digit and 4-digit integer at B=1000 and B=1500, and continues the complete 5-digit B=500 candidate list out to those bounds. A seed that hits a palindrome by step 500 cannot be a candidate at a higher bound, so that continuation is the same set as a fresh 5-digit scan.
 
 Five-digit enumeration is slower. Component partitioning is exploratory and window-dependent:
 

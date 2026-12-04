@@ -17,12 +17,17 @@ from lychrel_signature.classification import (  # noqa: E402
     signature_statistics,
 )
 from lychrel_signature.families import partition_nodes_into_components  # noqa: E402
-from lychrel_signature.io_utils import results_dir, write_json  # noqa: E402
+from lychrel_signature.io_utils import bound_results_dir, write_json  # noqa: E402
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--max-iter", type=int, default=500)
+    parser.add_argument(
+        "--max-iter",
+        type=int,
+        default=500,
+        help="iteration bound B (preprint default 500; extensions 1000 and 1500)",
+    )
     parser.add_argument(
         "--component-follow",
         type=int,
@@ -52,7 +57,8 @@ def main() -> None:
         component_count = len(comps)
         print(f"Observed components (exploratory): {component_count}")
 
-    out = results_dir()
+    out = bound_results_dir(args.max_iter)
+    print(f"5D bound B={args.max_iter} -> {out}")
     export_candidate_list(candidates, out / "candidates_5d.csv")
     export_signature_table(rows, out / "signatures_5d.csv", include_candidate_list=False)
     write_json(

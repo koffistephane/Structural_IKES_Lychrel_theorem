@@ -1,0 +1,18 @@
+/*!
+\mainpage Symmetric signatures and canonical nodes
+
+Structural classification of experimental Lychrel candidates in base 10.
+A candidate is relative to a finite iteration bound. The default bound is
+\c B = 500. The same protocol is also run at \c B = 1000 and \c B = 1500.
+
+This package does not prove that a base-10 Lychrel number exists.
+
+\section main_where Start here
+
+- \ref script_order — chronological order in which the scripts run.
+- The library lives in \c src/lychrel_signature.
+- The programs that produce the tables live in \c scripts.
+
+The repository has no single \c main.py. The main run is the sequence
+documented on \ref script_order.
+*/

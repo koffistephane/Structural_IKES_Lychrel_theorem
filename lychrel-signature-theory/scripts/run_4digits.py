@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Enumerate four-digit experimental candidates and classify dynamic families."""
+"""Enumerate four-digit experimental candidates and classify dynamic families.
+
+Default bound is ``B=500`` (preprint). Pass ``--max-iter 1000`` or
+``--max-iter 1500`` to extend the same protocol. The family follow window
+is the same bound. Extended bounds are written under ``results/b{max_iter}/``.
+"""
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -19,11 +25,19 @@ from lychrel_signature.families import (  # noqa: E402
     DEFAULT_4D_FAMILY_SEEDS,
     classify_signature_family,
 )
-from lychrel_signature.io_utils import results_dir, write_json  # noqa: E402
+from lychrel_signature.io_utils import bound_results_dir, write_json  # noqa: E402
 
 
 def main() -> None:
-    max_iter = 500
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--max-iter",
+        type=int,
+        default=500,
+        help="iteration bound B and family follow window (default 500)",
+    )
+    args = parser.parse_args()
+    max_iter = args.max_iter
     start, stop, width = 1000, 10000, 4
     candidates = enumerate_candidates(start, stop, max_iter=max_iter)
     rows = signature_statistics(start, stop, width, max_iter=max_iter)
@@ -51,7 +65,8 @@ def main() -> None:
             }
         )
 
-    out = results_dir()
+    out = bound_results_dir(max_iter)
+    print(f"4D bound B={max_iter} -> {out}")
     export_candidate_list(candidates, out / "candidates_4d.csv")
     export_signature_table(rows, out / "signatures_4d.csv")
     write_json(

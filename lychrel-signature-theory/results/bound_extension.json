@@ -1,0 +1,76 @@
+{
+  "baseline_bound": 500,
+  "extended_bounds": [
+    1000,
+    1500
+  ],
+  "protocol": "test_after_first_step=True",
+  "widths": {
+    "3": {
+      "1000": {
+        "all_pure": true,
+        "candidate_count": 13,
+        "signature_count": 3
+      },
+      "1500": {
+        "all_pure": true,
+        "candidate_count": 13,
+        "signature_count": 3
+      },
+      "500": {
+        "candidate_count": 13,
+        "signature_count": 3
+      }
+    },
+    "4": {
+      "1000": {
+        "all_pure": true,
+        "candidate_count": 236,
+        "family_candidate_counts": {
+          "196": 102,
+          "1997": 30,
+          "7059": 33,
+          "879": 70,
+          "9999": 1
+        },
+        "signature_count": 12,
+        "unclassified_signatures": []
+      },
+      "1500": {
+        "all_pure": true,
+        "candidate_count": 236,
+        "family_candidate_counts": {
+          "196": 102,
+          "1997": 30,
+          "7059": 33,
+          "879": 70,
+          "9999": 1
+        },
+        "signature_count": 12,
+        "unclassified_signatures": []
+      },
+      "500": {
+        "candidate_count": 236,
+        "signature_count": 12
+      }
+    },
+    "5": {
+      "1000": {
+        "all_pure": true,
+        "candidate_count": 5842,
+        "method": "continuation of the complete B=500 candidate list",
+        "signature_count": 248
+      },
+      "1500": {
+        "all_pure": true,
+        "candidate_count": 5842,
+        "method": "continuation of the complete B=500 candidate list",
+        "signature_count": 248
+      },
+      "500": {
+        "candidate_count": 5842,
+        "signature_count": 248
+      }
+    }
+  }
+}
