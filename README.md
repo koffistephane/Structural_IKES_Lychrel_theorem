@@ -107,13 +107,6 @@ Artifacts are written under `results/`:
 
 Changing `max_iter` can change the candidate set. Results at bound 500 must not be quoted as proofs of infinite non-palindromicity. A genuine existence proof for a Lychrel number would require an invariant that forbids all future palindromes.
 
-## Citation
-
-```
-IBOHN KOFFI E. Symmetric signatures and canonical nodes for the structural
-classification of experimental Lychrel candidates. Preprint draft, 2026.
-Software: lychrel-signature-theory (this repository).
-```
 
 ## License
 
